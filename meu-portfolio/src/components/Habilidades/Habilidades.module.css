@@ -1,0 +1,75 @@
+.habilidades{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--gradient-base);
+    padding: var(--spacing-md);
+    min-height: 20vh;
+}
+@media(min-width: 800px){
+    .habilidades{
+        padding: 2rem 10rem;
+    }
+}
+
+.habilidades_title{
+    font-size: var(--size-title);
+    color: var(--color-accent);
+}
+
+.habilidades_desc{
+    font-size: var(--size-response);
+    color: var(--color-gray);
+}
+
+.habilidades_cards{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 1rem;
+    list-style: none;
+    text-align: center;
+    color: var(--color-gray);
+    min-height: 40vh;
+    height: auto;
+    padding: var(--spacing-md);
+}
+@media(min-width: 650px){
+    .habilidades_cards{
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+/*Aplicada em imagens com fundo transparente ou que nao tem o formato quadrado para coerência visual*/
+.habilidades_cards_items{
+    background-color: var(--color-white);
+    padding: var(--spacing-xs);
+    border-radius: 20px;
+}
+@media( max-width: 400px){
+    .habilidades_cards_items{
+        width: 80px;
+        border-radius: 15px;
+    }
+}
+
+
+.habilidades_cards_set{
+    background-color: var(--color-white);
+    border-radius: 20px;
+}
+@media(max-width: 400px){
+    .habilidades_cards_set{
+        width: 80px;
+        border-radius: 15px;
+    }
+}
+
+.habilidades_cards_img{
+    width: 100px;
+}
+@media(max-width: 400px){
+    .habilidades_cards_img{
+        width: 80px;
+    }
+}

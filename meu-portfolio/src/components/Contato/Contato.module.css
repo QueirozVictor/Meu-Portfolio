@@ -1,0 +1,30 @@
+.contato{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: var(--gradient-light);
+    padding: var(--spacing-md);
+}
+
+@media(min-width:650px){
+    .contato{
+        flex-direction: row;
+    }
+}
+
+.contato_title{
+    background: var(--gradient-text-dark);
+    background-clip: text;
+    font-size: var(--size-title);
+    color: transparent;
+}
+@media(min-width: 650px){
+    .contato_title{
+        font-size: var(--size-title-xl);
+    }
+}
+.contato_desc{
+    font-size: var(--size-response);
+    color: var(--color-gray-dark);
+}
+

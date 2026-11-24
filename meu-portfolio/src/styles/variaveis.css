@@ -1,0 +1,91 @@
+:root {
+    /* Base */
+    --color-primary: #101820;
+    --color-secondary: #1C2B36;
+    --color-accent: #00B8D4;
+    --color-accent-hover: #00A2BD;
+
+    /* Gradient */
+    --gradient-base: radial-gradient(
+            ellipse at 85% 50%,
+            rgba(0, 184, 212, 0.16),
+            transparent 80%
+        ),
+        linear-gradient(
+            115deg,
+            #080F17 0%,
+            #101D29 60%,
+            #102B3A 100%
+        );
+
+    --gradient-light: radial-gradient(
+            ellipse at 85% 50%,
+            rgba(0, 184, 212, 0.16),
+            transparent 80%
+        ),
+        linear-gradient(
+            160deg,
+            #F1F6F9 0%,
+            #E4EDF2 60%,
+            #D5E5EC 100%
+        );
+    
+    --gradient-text: linear-gradient(
+        120deg,
+        #00A6C7 0%,
+        #20D5D2 50%,
+        #8BEBE3 100%
+    );
+
+    --gradient-text-dark: linear-gradient(
+    120deg,
+    #006175 0%,
+    #006a6c 50%,
+    #2e6660 100%
+    );
+
+    /* Cores neutras */
+    --color-white: #f1f1f1;
+    --color-black: #080D12;
+    --color-gray: #8B9AA7;
+    --color-gray-dark: #1f1f1f;
+
+    /* Tipografia */
+    --font-primary: 'Inter', sans-serif;
+
+    /*Dimensões das fontes*/
+    --size-sm: 0.5rem;
+    --size-md: 0.7rem;
+    --size-response: clamp(1rem, 2vw, 1.3rem);
+    --size-title: clamp(1.5rem, 2vw, 2rem);
+    --size-title-xl: clamp(2.5rem, 2vw, 2.8rem);
+    
+    
+
+    /* Bordas */
+    --border-color: rgba(139, 154, 167, 0.2);
+
+    /* Espaçamentos */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+
+    /*Margens*/
+    --header-height: 70px;
+
+    /* Bordas arredondadas */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 999px;
+
+    /* Transições */
+    --transition-default: 0.3s ease;
+
+    
+}
+
+

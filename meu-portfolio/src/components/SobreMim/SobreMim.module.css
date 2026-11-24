@@ -1,0 +1,284 @@
+
+/*-- Tags usadas no primeiro paragrafo para enfatizar técnologias. --*/
+.tags{
+    color: var(--color-accent);
+}
+/*-- Container geral da Seção Sobre --*/
+.sobre{
+    display: flex;
+    flex-direction: column;
+    background: var(--gradient-base);
+}
+/*Adaptabilidade da seção*/
+@media (min-width: 850px){
+    .sobre{
+        gap: var(--spacing-md);
+    }
+}
+/*-- Span inicial "Desenvolvedor Frent-End" --*/
+.sobre_span{
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    border-radius: var(--radius-lg);
+    align-items: center;
+    text-align: center;
+    font-size: var(--size-sm);
+    color: var(--color-accent);
+    padding: var(--spacing-sm);
+    width: 80%;
+    box-shadow: 0px 0px 2px var(--color-accent);
+}
+/*Adaptabilidade do Span*/
+@media (min-width: 650px){
+    .sobre_span{
+        width: 60%;
+        font-size: var(--size-response);
+    }
+}
+@media (min-width: 1050px){
+    .sobre_span{
+        width: 40%;
+    }
+}
+
+/*-- Card Principal da seção Sobre (Nome, foto e primeiro paragrafo) --*/ 
+.sobre_card{
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+}
+/*Adaptabilidade do Card*/
+@media(min-width: 850px){
+    .sobre_card{
+        width: 90%;
+        align-self: center;
+    }
+}
+
+.sobre_card_top{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid var(--color-accent);
+
+    padding-bottom: 1rem;
+}
+
+.sobre_card_intro{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    width: 70%;
+}
+
+.sobre_card_title{
+    font-size: var(--size-title);
+    background: var(--gradient-text);
+    background-clip: text;
+    color: transparent;
+}
+
+@media (min-width: 850px){
+    .sobre_card_title{
+        font-size: var(--size-title-xl);
+    }
+}
+
+.sobre_card_subtitle{
+    background: var(--gradient-text);
+    background-clip: text;
+    font-size: var(--size-title);
+    color: transparent;
+}
+
+@media (min-width: 850px){
+    .sobre_card_subtitle{
+        font-size: var(--size-title);
+    }
+}
+
+
+.sobre_card_containerImg{
+    display: flex;
+    justify-content: center;
+    width: 35%;
+}
+
+
+.sobre_card_img{
+    border-radius: var(--radius-lg);
+    box-shadow: 0px 0px 2px var(--color-accent);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media(min-width: 650px){
+    .sobre_card_img{
+        width: 250px;
+    }
+}
+
+.sobre_card_paragrafos{
+    color: var(--color-gray);
+    font-size: var(--size-response);
+}
+@media(max-width: 400px ){
+    .sobre_card_paragrafos{
+        font-size: var(--size-md);
+    }
+}
+.sobre_card_call{
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.sobre_btn {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+
+    font-size: var(--size-md);
+    text-align: center;
+    color: var(--color-accent);
+
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-md);
+
+    padding: var(--spacing-md);
+    cursor: pointer;
+
+    transition: transform 0.3s ease;
+}
+
+.sobre_btn:hover{
+    background: var(--gradient-light);
+    color: var(--color-gray-dark);
+    transform: translateY(-1px);
+}
+
+@media(min-width: 650px){
+    .sobre_btn{
+        font-size: var(--size-response);
+    }
+}
+
+
+
+.sobre_card_final{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+}
+
+@media (min-width: 850px){
+    .sobre_card_final{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 90%;
+        align-self: center;
+        box-shadow: none;
+    }
+}
+
+.maisSobre{
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    border-bottom: 1px solid var(--color-accent);
+}
+
+@media(min-width: 850px){
+    .maisSobre{
+        width: 60%;
+        padding: var(--spacing-sm);
+        border-bottom: none;
+    }
+}
+
+.sobre_container_paragrafo{
+    display: flex;
+    flex-direction: column;
+    gap: var(--size-sm);
+    font-size: var(--size-response);
+    color: var(--color-gray);
+    padding-bottom: var(--size-sm);
+}
+@media(max-width: 400px){
+    .sobre_container_paragrafo{
+        font-size: var(--size-md);
+    }
+}
+
+.sobre_contato{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+@media (min-width: 850px){
+    .sobre_contato{
+        padding: var(--spacing-sm);
+        width: 28%;
+        border-left: 1px solid var(--color-accent);
+    }
+}
+
+.sobre_contato_icons{
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+@media (min-width: 850px){
+    .sobre_contato_icons{
+        flex-direction: column;
+        align-items: start;
+        width: 70%;
+    }
+}
+
+.sobre_contato_icons_link{
+    display: flex;
+    align-items: center;
+}
+
+@media(min-width: 850px){
+    .sobre_contato_icons_link{
+        justify-content: space-between;
+        width: 50%;
+    }
+}
+
+.sobre_contato_icons_img{
+    width: 30px;
+}
+
+@media(min-width: 850px){
+    .sobre_contato_icons_img{
+        width: 50px;
+    }
+}
+
+.sobre_contato_link{
+    text-decoration: none;
+    color: var(--color-accent);
+    margin-left: 1rem;
+}
+
+@media(min-width: 850px){
+    .sobre_contato_link{
+        font-size: var(--size-response);
+        
+    }
+}
+
+.sobre_contato_link:hover{
+    color: var(--color-white);
+}

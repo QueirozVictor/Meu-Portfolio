@@ -1,0 +1,31 @@
+.footer{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 10vh;
+    padding: var(--spacing-md);
+    background: var(--gradient-base);
+}
+@media(min-width: 650px){
+    .footer{
+        justify-content: center;
+        gap: 2rem;
+    }
+}
+
+.footer_title{
+    font-size: var(--size-title);
+    color: var(--color-accent);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.footer_desc{
+    font-size: var(--size-md);
+    color: var(--color-gray);
+}
+@media(min-width: 650px){
+    .footer_desc{
+        font-size: var(--size-response);
+    }
+}
