@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import styles from "./Contato.module.css";
 import Formulario from "./Formulario";
 

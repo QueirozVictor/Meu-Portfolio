@@ -1,5 +1,3 @@
-import Linkedin from '../../assets/icons/linkedin.webp';
-import GitHub from '../../assets/icons/github.webp';
 import styles from './Footer.module.css';
 
 export default function Footer (){
