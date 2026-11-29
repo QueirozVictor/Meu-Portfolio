@@ -13,89 +13,127 @@ import VITE from "../assets/icons/iconsHabilidades/vite.webp";
 
 
 export const tecnologias = [
-{
+  {
     id: 1,
-    nome: 'HTML 5',
+    nome: "HTML 5",
     imagem: HTML,
     categoria: "principal",
-},
-{
+    competencias: [
+      "Estruturação de páginas",
+      "Uso de elementos semânticos",
+    ],
+  },
+  {
     id: 2,
-    nome: 'CSS 3',
+    nome: "CSS 3",
     imagem: CSS,
     categoria: "principal",
-},
-
-{
+    competencias: [
+      "Criação de layouts responsivos",
+      "Organização de estilos com CSS Modules",
+    ],
+  },
+  {
     id: 3,
-    nome: 'JavaScript',
+    nome: "JavaScript",
     imagem: JS,
     categoria: "principal",
-},
-
-{
+    competencias: [
+      "Lógica de programação",
+      "Manipulação de arrays e eventos",
+      "Validação de formulários",
+    ],
+  },
+  {
     id: 4,
-    nome: 'TypeScript',
+    nome: "TypeScript",
     imagem: TYPE,
     categoria: "principal",
-},
-
-{
+    competencias: [
+      "Uso de tipos para organizar dados",
+      "Tipagem de variáveis e estruturas",
+    ],
+  },
+  {
     id: 5,
-    nome: 'Next.Js',
+    nome: "Next.js",
     imagem: NEXT,
     categoria: "principal",
-},
-
-{
+    competencias: [
+      "Desenvolvimento de aplicações web",
+      "Criação de projetos com React",
+    ],
+  },
+  {
     id: 6,
-    nome: 'React',
+    nome: "React",
     imagem: REACT,
     categoria: "principal",
-},
-
-{
+    competencias: [
+      "Criação de componentes reutilizáveis",
+      "Uso de props e hooks",
+      "Gerenciamento de estado",
+    ],
+  },
+  {
     id: 7,
-    nome: 'Vercel',
+    nome: "Vercel",
     imagem: VERCEL,
     categoria: "ferramentas",
-},
-
-{
+    competencias: [
+      "Publicação de aplicações web",
+      "Configuração de variáveis de ambiente",
+    ],
+  },
+  {
     id: 8,
-    nome: 'Git',
+    nome: "Git",
     imagem: GIT,
     categoria: "ferramentas",
-},
-
-
-{
+    competencias: [
+      "Controle de versão",
+      "Registro e organização de alterações",
+    ],
+  },
+  {
     id: 9,
-    nome: 'GitHub',
+    nome: "GitHub",
     imagem: GITHUB,
     categoria: "ferramentas",
-},
-
-{
+    competencias: [
+      "Publicação de repositórios",
+      "Documentação de projetos com README",
+    ],
+  },
+  {
     id: 10,
-    nome: 'SupaBase',
+    nome: "Supabase",
     imagem: SUPABASE,
     categoria: "ferramentas",
-},
-
-
-{
+    competencias: [
+      "Consulta e leitura de dados",
+      "Integração de aplicações com banco de dados",
+      "Configuração de políticas de leitura",
+    ],
+  },
+  {
     id: 11,
-    nome: 'SQL',
+    nome: "SQL",
     imagem: SQL,
     categoria: "ferramentas",
-},
-
-{
+    competencias: [
+      "Criação de tabelas",
+      "Consulta e organização de dados",
+    ],
+  },
+  {
     id: 12,
-    nome: 'Vite',
+    nome: "Vite",
     imagem: VITE,
     categoria: "ferramentas",
-},
-
+    competencias: [
+      "Execução do servidor de desenvolvimento",
+      "Geração da versão de produção",
+    ],
+  },
 ];
