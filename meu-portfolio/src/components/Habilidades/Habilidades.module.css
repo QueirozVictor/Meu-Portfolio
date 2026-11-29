@@ -6,7 +6,7 @@
     padding: var(--spacing-md);
     min-height: 20vh;
 }
-@media(min-width: 800px){
+@media(min-width: 900px){
     .habilidades{
         padding: 2rem 10rem;
     }
@@ -40,6 +40,12 @@
     padding: var(--spacing-md);
 }
 
+@media(min-width: 750px){
+    .habilidades_cards{
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
 .habilidades_cards_list{
     display: flex;
     flex-direction: column;
@@ -54,9 +60,10 @@
     width: 80%;
     height: 100%;
 }
-@media(min-width: 750px){
+@media(min-width: 1250px){
     .habilidades_cards_list{
         flex-direction: row;
+        width: 90%;
     }
 }
 /*Aplicada em imagens com fundo transparente ou que nao tem o formato quadrado para coerência visual*/
