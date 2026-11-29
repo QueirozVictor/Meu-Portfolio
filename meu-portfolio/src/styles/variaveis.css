@@ -25,9 +25,9 @@
         ),
         linear-gradient(
             160deg,
-            #F1F6F9 0%,
-            #E4EDF2 60%,
-            #D5E5EC 100%
+            #c3e4f9 0%,
+            #d1e2eb 60%,
+            #98d3ec 100%
         );
     
     --gradient-text: linear-gradient(

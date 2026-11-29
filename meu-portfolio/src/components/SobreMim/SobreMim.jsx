@@ -14,7 +14,7 @@ export default function SobreMim() {
                         <div className={style.sobre_card_intro}>
                             <span className={style.sobre_span}><img src={code} alt="code" width={16}/>Desenvolvedor Front-End</span>
                             <h2 className={style.sobre_card_title}>
-                                Ola! <br />Sou Victor Queiroz
+                                Olá! <br />Sou Victor Queiroz
                             </h2>
 
                             <p className={style.sobre_card_paragrafos}>

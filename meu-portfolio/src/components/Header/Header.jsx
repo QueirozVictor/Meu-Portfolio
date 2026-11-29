@@ -32,8 +32,16 @@ export default function Header() {
                 className={`${style.header_nav} ${menuOpen ? style.open : ""}`}
             >
 
+                <a className={style.header_nav_link} href="#sobre" onClick={closeMenu}>
+                    Sobre
+                </a>
+
                 <a className={style.header_nav_link} href="#projetos" onClick={closeMenu}>
                     Projetos
+                </a>
+
+                <a className={style.header_nav_link} href="#habilidades" onClick={closeMenu}>
+                    Habilidades
                 </a>
 
                 <a className={style.header_nav_link} href="#contato" onClick={closeMenu}>

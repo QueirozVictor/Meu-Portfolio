@@ -38,9 +38,11 @@ export default function Projetos() {
                         <Card
                             key={p.id}
                             nome={p.nome}
+                            tecnologias={p.tecnologias}
                             imagem={p.imagem}
                             descricao={p.descricao}
                             link={p.link}
+                            git={p.github}
                 
                         />
                     ))}

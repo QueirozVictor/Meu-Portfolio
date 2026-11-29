@@ -42,7 +42,6 @@
 }
 /*Aplicada em imagens com fundo transparente ou que nao tem o formato quadrado para coerência visual*/
 .habilidades_cards_items{
-    background-color: var(--color-white);
     padding: var(--spacing-xs);
     border-radius: 20px;
 }

@@ -31,7 +31,7 @@ export default function Formulario (){
             });
 
             if (response.ok) {
-                setStatus("Menssagem enviada com Sucesso!");
+                setStatus("Mensagem enviada com sucesso!");
 
                 input.limpar();
             } else {

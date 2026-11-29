@@ -1,6 +1,6 @@
 .projetos{
     display: flex;
-    padding: var(--spacing-md);
+    padding: var(--spacing-sm);
     border-top: 1px solid var(--color-accent);
     background: var(--gradient-light);
 }
@@ -14,7 +14,7 @@
 }
 @media(min-width: 1050px){
     .projetos_container{
-        width: 70%;
+        width: 90%;
         margin: auto;
     }
 }
@@ -23,6 +23,11 @@
     background-clip: text;
     color: transparent;
     font-size: var(--size-title);
+}
+@media(min-width: 750px){
+    .projetos_title{
+        font-size: var(--size-title-xl);
+    }
 }
 
 .projetos_desc{
