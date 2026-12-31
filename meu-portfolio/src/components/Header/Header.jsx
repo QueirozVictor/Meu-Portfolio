@@ -1,53 +1,30 @@
-import { useState } from "react";
+import { useCallback, useRef } from "react";
+import useScrollProgress from "../../hooks/useScrollProgress";
 import style from "./Header.module.css";
 
 export default function Header() {
-    const [menuOpen, setMenuOpen] = useState(false);
+    const barRef = useRef(null);
 
-    function toggleMenu() {
-        setMenuOpen(!menuOpen);
-    }
+    const atualizarBarra = useCallback((_, progresso) => {
+        if (barRef.current) barRef.current.style.transform = `scaleX(${progresso})`;
+    }, []);
 
-    function closeMenu() {
-        setMenuOpen(false);
-    }
+    useScrollProgress(atualizarBarra);
 
     return (
         <header className={style.header}>
-            <h1 className={style.header_title}>VQ.</h1>
-
-            <button
-                className={`${style.header_toggle} ${menuOpen ? style.active : ""}`}
-                onClick={toggleMenu}
-                aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-                aria-expanded={menuOpen}
-                aria-controls="main-navigation"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav
-                className={`${style.header_nav} ${menuOpen ? style.open : ""}`}
-            >
-
-                <a className={style.header_nav_link} href="#sobre" onClick={closeMenu}>
-                    Sobre
+            <div className={style.header_inner}>
+                <a href="#topo" className={`${style.header_logo} grad`} aria-label="Victor Queiroz — início">
+                    VQ.
                 </a>
 
-                <a className={style.header_nav_link} href="#projetos" onClick={closeMenu}>
-                    Projetos
-                </a>
-
-                <a className={style.header_nav_link} href="#habilidades" onClick={closeMenu}>
-                    Habilidades
-                </a>
-
-                <a className={style.header_nav_link} href="#contato" onClick={closeMenu}>
-                    Contato
-                </a>
-            </nav>
+                <nav className={style.header_nav} aria-label="Navegação principal">
+                    <a className={style.header_link} href="#habilidades">Habilidades</a>
+                    <a className={style.header_link} href="#projetos">Projetos</a>
+                    <a className={`btn btn-primary ${style.header_cta}`} href="#contato">Contato</a>
+                </nav>
+            </div>
+            <div ref={barRef} className={style.header_progress} aria-hidden="true" />
         </header>
     );
 }

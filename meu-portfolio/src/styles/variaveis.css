@@ -1,69 +1,37 @@
 :root {
     /* Base */
+    --color-bg: #070B11;
     --color-primary: #101820;
-    --color-secondary: #1C2B36;
-    --color-accent: #00B8D4;
-    --color-accent-hover: #00A2BD;
+    --color-secondary: #101D29;
+    --color-surface: rgba(16, 29, 41, 0.55);
+    --color-accent: #22D3EE;
+    --color-accent-soft: #A5F3FC;
+    --color-accent-ink: #04141A;
 
-    /* Gradient */
-    --gradient-base: radial-gradient(
-            ellipse at 85% 50%,
-            rgba(0, 184, 212, 0.16),
-            transparent 80%
-        ),
-        linear-gradient(
-            115deg,
-            #080F17 0%,
-            #101D29 60%,
-            #102B3A 100%
-        );
+    /* Gradientes (herdados do projeto original) */
+    --gradient-base:
+        radial-gradient(ellipse at 90% 0%, rgba(0, 184, 212, 0.18), transparent 60%),
+        linear-gradient(115deg, #080F17 0%, #101D29 60%, #102B3A 100%);
 
-    --gradient-light: radial-gradient(
-            ellipse at 85% 50%,
-            rgba(0, 184, 212, 0.16),
-            transparent 80%
-        ),
-        linear-gradient(
-            160deg,
-            #c3e4f9 0%,
-            #d1e2eb 60%,
-            #98d3ec 100%
-        );
-    
-    --gradient-text: linear-gradient(
-        120deg,
-        #00A6C7 0%,
-        #20D5D2 50%,
-        #8BEBE3 100%
-    );
+    --gradient-text: linear-gradient(120deg, #00A6C7 0%, #20D5D2 50%, #8BEBE3 100%);
 
-    --gradient-text-dark: linear-gradient(
-    120deg,
-    #006175 0%,
-    #006a6c 50%,
-    #2e6660 100%
-    );
-
-    /* Cores neutras */
-    --color-white: #f1f1f1;
-    --color-black: #080D12;
-    --color-gray: #8B9AA7;
-    --color-gray-dark: #1f1f1f;
+    /* Texto */
+    --color-text: #E6EDF3;
+    --color-text-muted: #A6B3BF;
+    --color-text-subtle: #8B98A5;
+    --color-text-faint: #5C6B79;
 
     /* Tipografia */
-    --font-primary: 'Inter', sans-serif;
+    --font-primary: 'Geist', 'Inter', system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
 
-    /*Dimensões das fontes*/
-    --size-sm: 0.5rem;
-    --size-md: 0.7rem;
-    --size-response: clamp(1rem, 2vw, 1.3rem);
-    --size-title: clamp(1.5rem, 2vw, 2rem);
-    --size-title-xl: clamp(2.5rem, 2vw, 2.8rem);
-    
-    
+    --size-title-xl: clamp(2.6rem, 7.4vw, 5.5rem);
+    --size-title: clamp(2rem, 5vw, 3.25rem);
 
     /* Bordas */
-    --border-color: rgba(139, 154, 167, 0.2);
+    --border-color: rgba(139, 154, 167, 0.16);
+    --border-strong: rgba(139, 154, 167, 0.3);
+    --border-accent: rgba(34, 211, 238, 0.25);
 
     /* Espaçamentos */
     --spacing-xs: 4px;
@@ -72,20 +40,18 @@
     --spacing-lg: 24px;
     --spacing-xl: 32px;
     --spacing-2xl: 48px;
+    --section-space: clamp(72px, 10vw, 112px);
+    --container: 1160px;
 
-    /*Margens*/
-    --header-height: 70px;
+    --header-height: 64px;
 
     /* Bordas arredondadas */
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
     --radius-full: 999px;
 
     /* Transições */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
     --transition-default: 0.3s ease;
-
-    
 }
-
-

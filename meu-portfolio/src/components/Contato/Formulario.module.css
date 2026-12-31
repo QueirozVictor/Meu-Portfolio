@@ -1,99 +1,97 @@
 .form {
-  background: var(--gradient-base);
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  border: 1px solid var(--color-secondary);
-  border-radius: 8px;
-  padding: var(--spacing-md);
-  box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.form_container {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.form_head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
 }
 
-.form_label {
-  font-size: var(--size-response);
-  color: var(--color-white);
-  align-self: center;
-  text-align: center;
+.form_title {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.form_fechar {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color var(--transition-default), color var(--transition-default);
+}
+
+.form_fechar:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
 }
 
 .form_field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  color: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--color-text-muted);
 }
 
 .form_input {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
-  border: none;
-  border-radius: 5px;
-  padding: var(--spacing-sm);
-  box-shadow: 0 0 3px var(--color-secondary);
-  resize: vertical;
+    width: 100%;
+    padding: 14px 16px;
+    background: rgba(7, 11, 17, 0.6);
+    border: 1px solid rgba(139, 154, 167, 0.25);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    font-size: 16px; /* 16px evita o zoom automático do iPhone */
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.form_input:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+.form_input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.13);
 }
 
-.form_input_length {
-  font-size: var(--size-md);
-  text-align: end;
-  color: var(--color-white);
+.form_input::placeholder {
+    color: var(--color-text-faint);
 }
 
-.form_btn {
-  background: var(--gradient-text);
-  color: var(--color-gray-dark);
-  border: none;
-  border-radius: 5px;
-  padding: var(--spacing-sm);
-  width: 70%;
-  margin: auto;
-  cursor: pointer;
+select.form_input option {
+    background: #0B131C;
 }
 
-.form_btn:hover:not(:disabled) {
-  background: var(--gradient-base);
-  color: var(--color-white);
+textarea.form_input {
+    resize: vertical;
+    min-height: 120px;
 }
 
-.form_btn:disabled {
-  cursor: wait;
-  opacity: 0.7;
+.form_footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.form_count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-text-subtle);
 }
 
 .form_status {
-  text-align: center;
-  font-size: var(--size-md);
-  color: var(--color-white);
-  padding: var(--spacing-sm);
-}
-
-@media (min-width: 750px) {
-  .form {
-    flex-direction: row;
-    width: 70%;
-    margin: auto;
-  }
-
-  .form_container {
-    width: 50%;
-  }
-
-  .form_label {
-    font-size: var(--size-title);
-    color: var(--color-accent);
-    text-align: start;
-    width: 40%;
-  }
+    font-size: 14px;
+    color: var(--color-accent-soft);
 }
