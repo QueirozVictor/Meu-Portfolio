@@ -9,7 +9,9 @@ Este é meu primeiro projeto de portfólio. Sou desenvolvedor Front-End em iníc
 
 **Acesse o portfólio:** [Deploy na Vercel](https://portfolio-victorqueiroz.vercel.app/)
 
-![Captura de tela do portfólio](meu-portfolio/src/assets/imagens/screenshot.webp)
+> **Versão 2.0** — novo layout escuro e minimalista, com animações, parallax e rolagem fluida pensada para o mobile. Veja o [histórico de versões](#histórico-de-versões).
+
+![Captura de tela do portfólio — versão 2.0](meu-portfolio/src/assets/imagens/screenshot-v2.jpg)
 
 ## Sumário
 
@@ -22,14 +24,18 @@ Este é meu primeiro projeto de portfólio. Sou desenvolvedor Front-End em iníc
 - [Banco de dados](#banco-de-dados)
 - [Scripts disponíveis](#scripts-disponíveis)
 - [Deploy](#deploy)
+- [Histórico de versões](#histórico-de-versões)
 - [Autor](#autor)
 
 ## Funcionalidades
 
-- **Seções navegáveis:** Sobre Mim, Projetos, Habilidades e Contato, com navegação por âncoras.
-- **Menu responsivo:** adapta a navegação a telas menores e maiores.
-- **Projetos dinâmicos:** a lista de projetos é carregada de uma tabela do Supabase.
-- **Formulário de contato:** envia mensagens pelo Formspree, valida os campos, limita a mensagem a 500 caracteres e informa os estados de envio, sucesso ou erro.
+- **Seções navegáveis:** Início, Habilidades, Projetos e Contato, com navegação por âncoras e rolagem suave.
+- **Header com efeito de vidro:** fica fixo no topo e mostra uma barra de progresso de leitura conforme a página é rolada. No mobile, exibe apenas o logo e o botão Contato.
+- **Animações e parallax:** entrada animada no topo, brilhos de fundo com efeito parallax e elementos que surgem ao rolar (com `IntersectionObserver` e `requestAnimationFrame`, compatíveis também com Safari/iOS). Tudo é desativado para quem usa "reduzir movimento" no sistema.
+- **Faixa de tecnologias:** lista de tecnologias rolando em loop infinito abaixo do topo.
+- **Trilha de habilidades:** as habilidades aparecem como uma trilha de evolução em etapas (Base → Lógica → Interfaces → Dados & deploy → Back-end), com destaque para o estudo atual de Python rumo ao fullstack.
+- **Projetos dinâmicos:** a lista de projetos é carregada de uma tabela do Supabase e exibida em cards que se empilham ao rolar.
+- **Contato com transição:** a seção mostra um botão Contato que, ao ser clicado, troca suavemente para o formulário com assunto (criar minha própria página, contratar serviço ou tirar dúvidas), e-mail e mensagem. O envio é feito pelo Formspree, com limite de 500 caracteres e mensagens de envio, sucesso ou erro.
 - **Estilos modulares:** utiliza CSS Modules nos componentes e variáveis CSS globais.
 
 ## Tecnologias
@@ -40,7 +46,8 @@ Este é meu primeiro projeto de portfólio. Sou desenvolvedor Front-End em iníc
 | Build e servidor de desenvolvimento | Vite 8, `@vitejs/plugin-react` |
 | Banco de dados | Supabase (`@supabase/supabase-js`) |
 | Formulário de contato | Formspree |
-| Estilização | CSS Modules e variáveis CSS |
+| Estilização | CSS Modules, variáveis CSS e fontes Geist / Geist Mono |
+| Animações | CSS (keyframes e transições), `IntersectionObserver` e `requestAnimationFrame` |
 | Qualidade de código | ESLint, `react-hooks` e `react-refresh` |
 
 ## Estrutura do projeto
@@ -56,15 +63,21 @@ meu-portfolio/
 └── src/
     ├── assets/                 # Ícones e imagens
     ├── components/
-    │   ├── Header/
-    │   ├── SobreMim/
+    │   ├── Header/             # Header fixo com barra de progresso
+    │   ├── Background/         # Fundo decorativo com parallax
+    │   ├── SobreMim/           # Seção inicial (hero)
+    │   ├── Faixa/              # Faixa de tecnologias em loop
+    │   ├── Habilidades/        # Trilha de evolução
     │   ├── Projetos/
     │   ├── CardProjeto/
-    │   ├── Habilidades/
-    │   ├── Contato/
+    │   ├── Contato/            # Botão Contato + formulário com transição
+    │   ├── Reveal/             # Anima elementos ao entrarem na tela
     │   └── Footer/
     ├── hooks/
-    │   └── useInput.jsx        # Estado e funções do formulário
+    │   ├── useInput.jsx        # Estado e funções do formulário
+    │   └── useScrollProgress.jsx # Acompanha a rolagem para as animações
+    ├── lib/
+    │   └── data.js             # Etapas da trilha e lista da faixa de tecnologias
     ├── service/
     │   └── supabase.js         # Cliente do Supabase
     ├── styles/                 # Estilos globais e variáveis
@@ -190,10 +203,24 @@ O projeto pode ser publicado na Vercel ou em outra plataforma compatível com Vi
 
 O portfólio publicado está disponível em [portfolio-victorqueiroz.vercel.app](https://portfolio-victorqueiroz.vercel.app/).
 
+## Histórico de versões
+
+### 2.0 — redesign
+
+- Novo layout escuro e minimalista, mantendo a identidade azul-escuro e ciano da versão anterior.
+- Animações de entrada, parallax no fundo, barra de progresso de rolagem e elementos que surgem ao rolar.
+- Habilidades reorganizadas como trilha de evolução, incluindo o estudo atual de Python para back-end.
+- Projetos em cards empilhados e contato com transição do botão para o formulário.
+- Fontes Geist e Geist Mono no lugar de Rubik.
+
+### 1.0 — versão inicial
+
+Projeto final do curso de Front-End: seções Sobre Mim, Projetos, Habilidades com ícones e formulário de contato. [Ver captura da versão 1.0](meu-portfolio/src/assets/imagens/screenshot.webp).
+
 ## Autor
 
 **Victor Queiroz**  
-Desenvolvedor Front-End
+Desenvolvedor Front-End, estudando Python rumo ao fullstack
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/victor-queiroz-a80abb1b5/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white)](https://github.com/QueirozVictor)
