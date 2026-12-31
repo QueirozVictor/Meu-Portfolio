@@ -1,32 +1,26 @@
 import { useState } from "react";
 
-export default function useInput(){
-    const [form, setForm] = useState({
-            nome:"",
-            email:"",
-            assunto:"",
-            mensagem:""
-        });
+const INICIAL = {
+    email: "",
+    assunto: "Criar minha própria página",
+    mensagem: "",
+};
+
+export default function useInput() {
+    const [form, setForm] = useState(INICIAL);
 
     const handleChange = (e) => {
         setForm({
             ...form,
-            [e.target.name] : e.target.value,
+            [e.target.name]: e.target.value,
         });
     };
 
-    const limpar = () => {
-        setForm({
-            nome:"",
-            email:"",
-            assunto:"",
-            mensagem:""
-        })
-    }
+    const limpar = () => setForm(INICIAL);
 
     return {
         form,
         handleChange,
-        limpar
-    }
+        limpar,
+    };
 }

@@ -1,101 +1,142 @@
-.habilidades{
+.habilidades {
+    position: relative;
+    padding-top: var(--section-space);
+}
+
+.habilidades_head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.habilidades_titles {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    background: var(--gradient-base);
-    padding: var(--spacing-md);
-    min-height: 20vh;
-}
-@media(min-width: 900px){
-    .habilidades{
-        padding: 2rem 10rem;
-    }
+    gap: 12px;
 }
 
-.habilidades_title{
-    font-size: var(--size-title);
-    color: var(--color-accent);
+.habilidades_desc {
+    max-width: 360px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-subtle);
 }
 
-.habilidades_desc{
-    font-size: var(--size-response);
-    color: var(--color-gray);
-}
-
-.habilidades_cards{
+/* Trilha: colunas no desktop, árvore vertical no mobile */
+.trilha {
+    list-style: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    justify-items: center;
-    gap: 1rem;
-
-
-    list-style: none;
-
-    text-align: center;
-    color: var(--color-gray);
-
-    min-height: 40vh;
-    height: auto;
-    padding: var(--spacing-md);
+    grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+    gap: 28px 20px;
 }
 
-@media(min-width: 750px){
-    .habilidades_cards{
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-.habilidades_cards_list{
+.etapa {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 18px;
+}
+
+.etapa_head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.etapa_num {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    border-radius: 50%;
+    border: 1px solid var(--color-accent);
+    background: rgba(34, 211, 238, 0.1);
+    display: flex;
+    align-items: center;
     justify-content: center;
-    align-items: center;
-
-    border: 1px solid var(--color-gray);
-    border-radius: var(--radius-sm);
-
-    padding: var(--spacing-sm);
-    width: 80%;
-    height: 100%;
-}
-@media(min-width: 1250px){
-    .habilidades_cards_list{
-        flex-direction: row;
-        width: 90%;
-    }
-}
-/*Aplicada em imagens com fundo transparente ou que nao tem o formato quadrado para coerência visual*/
-.habilidades_cards_items{
-    padding: var(--spacing-xs);
-    border-radius: 20px;
-}
-@media( max-width: 400px){
-    .habilidades_cards_items{
-        width: 80px;
-        border-radius: 15px;
-    }
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-accent-soft);
 }
 
-.habilidades_info{
+.etapa_fase {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.etapa_linha {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(34, 211, 238, 0.5), rgba(34, 211, 238, 0));
+}
+
+.etapa_itens {
+    list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 14px;
+    margin-left: 13px;
+    padding-left: 23px;
+    border-left: 1px solid rgba(139, 154, 167, 0.2);
 }
 
-.habilidades_info_title{
+.item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.item::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-bg);
+}
+
+.item_nome {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.item_desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-subtle);
+}
+
+/* Etapa atual (estudando agora) */
+.atual .etapa_num {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.5);
+    animation: pulso 2.4s ease-out infinite;
+}
+
+.atual .etapa_fase {
     color: var(--color-accent);
 }
 
-.habilidades_competencias{
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    list-style: none;
+.atual .etapa_itens {
+    border-left-style: dashed;
+    border-left-color: rgba(34, 211, 238, 0.45);
 }
 
-.habilidades_competencias_list{
-    color: var(--color-gray);
-    font-size: var(--size-md);
+@keyframes pulso {
+    70% {
+        box-shadow: 0 0 0 10px rgba(34, 211, 238, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+    }
 }

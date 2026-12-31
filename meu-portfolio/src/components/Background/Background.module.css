@@ -1,0 +1,60 @@
+.bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.layer_a,
+.layer_b {
+    position: absolute;
+    will-change: transform;
+}
+
+.layer_a {
+    top: -120px;
+    right: -140px;
+}
+
+.layer_b {
+    top: 620px;
+    left: -200px;
+}
+
+.blob {
+    border-radius: 50%;
+    animation: flutuar 14s ease-in-out infinite;
+}
+
+.blob_cyan {
+    width: min(560px, 120vw);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(0, 184, 212, 0.32), transparent 65%);
+    filter: blur(20px);
+}
+
+.blob_blue {
+    width: min(480px, 110vw);
+    aspect-ratio: 1;
+    background: radial-gradient(circle, rgba(32, 80, 160, 0.35), transparent 65%);
+    filter: blur(24px);
+    animation-delay: -6s;
+}
+
+.grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(139, 154, 167, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 154, 167, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 900px at 50% 0%, #000, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 900px at 50% 0%, #000, transparent 75%);
+}
+
+@keyframes flutuar {
+    50% {
+        transform: translate(30px, -24px) scale(1.06);
+    }
+}

@@ -1,11 +1,21 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./Formulario.module.css";
 import useInput from "../../hooks/useInput";
 
-export default function Formulario() {
+const ASSUNTOS = ["Criar minha própria página", "Contratar serviço", "Tirar dúvidas"];
+
+export default function Formulario({ aberto, onFechar }) {
   const input = useInput();
   const [enviando, setEnviando] = useState(false);
   const [status, setStatus] = useState("");
+  const assuntoRef = useRef(null);
+
+  // Quando o formulário abre, leva o foco ao primeiro campo depois da transição.
+  useEffect(() => {
+    if (!aberto) return;
+    const t = setTimeout(() => assuntoRef.current?.focus({ preventScroll: true }), 450);
+    return () => clearTimeout(t);
+  }, [aberto]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -48,84 +58,81 @@ export default function Formulario() {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
-      <p className={styles.form_label}>
-        Sua próxima ideia pode começar aqui. Vamos conversar?
-      </p>
-
-      <div className={styles.form_container}>
-        <label className={styles.form_field} htmlFor="nome">
-          Seu nome
-          <input
-            className={styles.form_input}
-            id="nome"
-            type="text"
-            name="nome"
-            autoComplete="name"
-            value={input.form.nome}
-            onChange={input.handleChange}
-            required
-          />
-        </label>
-
-        <label className={styles.form_field} htmlFor="email">
-          Seu e-mail
-          <input
-            className={styles.form_input}
-            id="email"
-            type="email"
-            name="email"
-            autoComplete="email"
-            value={input.form.email}
-            onChange={input.handleChange}
-            required
-          />
-        </label>
-
-        <label className={styles.form_field} htmlFor="assunto">
-          Assunto
-          <input
-            className={styles.form_input}
-            id="assunto"
-            type="text"
-            name="assunto"
-            value={input.form.assunto}
-            onChange={input.handleChange}
-            required
-          />
-        </label>
-
-        <label className={styles.form_field} htmlFor="mensagem">
-          Sua mensagem
-          <textarea
-            className={styles.form_input}
-            id="mensagem"
-            name="mensagem"
-            maxLength={500}
-            value={input.form.mensagem}
-            onChange={input.handleChange}
-            required
-          />
-        </label>
-
-        <p className={styles.form_input_length}>
-          {input.form.mensagem.length}/500 caracteres
-        </p>
-
+    <form id="form-contato" className={styles.form} onSubmit={handleSubmit}>
+      <div className={styles.form_head}>
+        <h2 className={styles.form_title}>
+          Como posso <span className="grad">ajudar?</span>
+        </h2>
         <button
-          className={styles.form_btn}
-          type="submit"
-          disabled={enviando}
+          type="button"
+          className={styles.form_fechar}
+          onClick={onFechar}
+          aria-label="Fechar formulário"
         >
-          {enviando ? "Enviando..." : "Enviar mensagem"}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
         </button>
-
-        {status && (
-          <p role="status" className={styles.form_status}>
-            {status}
-          </p>
-        )}
       </div>
+
+      <label className={styles.form_field} htmlFor="assunto">
+        Assunto
+        <select
+          ref={assuntoRef}
+          className={styles.form_input}
+          id="assunto"
+          name="assunto"
+          value={input.form.assunto}
+          onChange={input.handleChange}
+        >
+          {ASSUNTOS.map((a) => (
+            <option key={a} value={a}>{a}</option>
+          ))}
+        </select>
+      </label>
+
+      <label className={styles.form_field} htmlFor="email">
+        Seu e-mail (para eu responder)
+        <input
+          className={styles.form_input}
+          id="email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          placeholder="voce@exemplo.com"
+          value={input.form.email}
+          onChange={input.handleChange}
+          required
+        />
+      </label>
+
+      <label className={styles.form_field} htmlFor="mensagem">
+        Mensagem
+        <textarea
+          className={styles.form_input}
+          id="mensagem"
+          name="mensagem"
+          rows={4}
+          maxLength={500}
+          placeholder="Escreva sua mensagem"
+          value={input.form.mensagem}
+          onChange={input.handleChange}
+          required
+        />
+      </label>
+
+      <div className={styles.form_footer}>
+        <span className={styles.form_count}>{input.form.mensagem.length}/500</span>
+        <button className="btn btn-primary" type="submit" disabled={enviando}>
+          {enviando ? "Enviando..." : "Enviar"}
+        </button>
+      </div>
+
+      {status && (
+        <p role="status" className={styles.form_status}>
+          {status}
+        </p>
+      )}
     </form>
   );
 }

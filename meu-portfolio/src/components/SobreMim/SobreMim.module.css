@@ -1,284 +1,162 @@
-
-/*-- Tags usadas no primeiro paragrafo para enfatizar técnologias. --*/
-.tags{
-    color: var(--color-accent);
+.hero {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 72px;
 }
-/*-- Container geral da Seção Sobre --*/
-.sobre{
+
+.hero_text {
+    flex: 999 1 520px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    background: var(--gradient-base);
+    gap: 24px;
 }
-/*Adaptabilidade da seção*/
-@media (min-width: 850px){
-    .sobre{
-        gap: var(--spacing-md);
-    }
-}
-/*-- Span inicial "Desenvolvedor Frent-End" --*/
-.sobre_span{
-    display: flex;
-    justify-content: center;
-    gap: var(--spacing-xs);
-    border-radius: var(--radius-lg);
+
+.hero_badge {
+    align-self: flex-start;
+    display: inline-flex;
     align-items: center;
-    text-align: center;
-    font-size: var(--size-sm);
-    color: var(--color-accent);
-    padding: var(--spacing-sm);
-    width: 80%;
-    box-shadow: 0px 0px 2px var(--color-accent);
-}
-/*Adaptabilidade do Span*/
-@media (min-width: 650px){
-    .sobre_span{
-        width: 60%;
-        font-size: var(--size-response);
-    }
-}
-@media (min-width: 1050px){
-    .sobre_span{
-        width: 40%;
-    }
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    background: rgba(34, 211, 238, 0.06);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-accent-soft);
 }
 
-/*-- Card Principal da seção Sobre (Nome, foto e primeiro paragrafo) --*/ 
-.sobre_card{
+.hero_dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22C55E;
+}
+
+.hero_dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #22C55E;
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.hero_title {
+    font-size: var(--size-title-xl);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+.hero_desc {
+    max-width: 560px;
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+.tag {
+    color: #67E8F9;
+}
+
+.hero_actions {
     display: flex;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-md);
-}
-/*Adaptabilidade do Card*/
-@media(min-width: 850px){
-    .sobre_card{
-        width: 90%;
-        align-self: center;
-    }
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.sobre_card_top{
+/* Foto: pequena e no topo no mobile, grande à direita no desktop */
+.hero_photo {
+    order: -1;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    border-bottom: 1px solid var(--color-accent);
-
-    padding-bottom: 1rem;
 }
 
-.sobre_card_intro{
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-    width: 70%;
+.hero_frame {
+    position: relative;
+    width: 112px;
+    aspect-ratio: 1;
+    padding: 2px;
+    border-radius: 24px;
+    background: linear-gradient(140deg, #22D3EE, rgba(34, 211, 238, 0.05) 45%, #1E3A8A);
 }
 
-.sobre_card_title{
-    font-size: var(--size-title);
-    background: var(--gradient-text);
-    background-clip: text;
-    color: transparent;
-}
-
-@media (min-width: 850px){
-    .sobre_card_title{
-        font-size: var(--size-title-xl);
-    }
-}
-
-.sobre_card_subtitle{
-    background: var(--gradient-text);
-    background-clip: text;
-    font-size: var(--size-title);
-    color: transparent;
-}
-
-@media (min-width: 850px){
-    .sobre_card_subtitle{
-        font-size: var(--size-title);
-    }
-}
-
-
-.sobre_card_containerImg{
-    display: flex;
-    justify-content: center;
-    width: 35%;
-}
-
-
-.sobre_card_img{
-    border-radius: var(--radius-lg);
-    box-shadow: 0px 0px 2px var(--color-accent);
+.hero_frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 72% 40%;
+    border-radius: 22px;
 }
 
-@media(min-width: 650px){
-    .sobre_card_img{
-        width: 250px;
+.hero_chip {
+    display: none;
+    position: absolute;
+    left: -18px;
+    bottom: 24px;
+    padding: 10px 14px;
+    background: rgba(10, 16, 24, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--color-accent-soft);
+}
+
+@media (min-width: 720px) {
+    .hero {
+        gap: 48px;
+        padding-top: clamp(64px, 10vw, 140px);
+        padding-bottom: 80px;
+    }
+
+    .hero_photo {
+        order: 0;
+        flex: 1 1 260px;
+        justify-content: center;
+    }
+
+    .hero_frame {
+        width: min(320px, 100%);
+        border-radius: 32px;
+    }
+
+    .hero_frame img {
+        border-radius: 30px;
+    }
+
+    .hero_chip {
+        display: block;
     }
 }
 
-.sobre_card_paragrafos{
-    color: var(--color-gray);
-    font-size: var(--size-response);
-}
-@media(max-width: 400px ){
-    .sobre_card_paragrafos{
-        font-size: var(--size-md);
-    }
-}
-.sobre_card_call{
-    display: flex;
-    gap: var(--spacing-sm);
+/* Entrada animada */
+.fade {
+    animation: subir 0.9s var(--ease-out) both;
 }
 
-.sobre_btn {
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
+.d1 { animation-delay: 0.12s; }
+.d2 { animation-delay: 0.24s; }
+.d3 { animation-delay: 0.36s; }
 
-    font-size: var(--size-md);
-    text-align: center;
-    color: var(--color-accent);
-
-    border: 1px solid var(--color-accent);
-    border-radius: var(--radius-md);
-
-    padding: var(--spacing-md);
-    cursor: pointer;
-
-    transition: transform 0.3s ease;
-}
-
-.sobre_btn:hover{
-    background: var(--gradient-light);
-    color: var(--color-gray-dark);
-    transform: translateY(-1px);
-}
-
-@media(min-width: 650px){
-    .sobre_btn{
-        font-size: var(--size-response);
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
     }
 }
 
-
-
-.sobre_card_final{
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-md);
-}
-
-@media (min-width: 850px){
-    .sobre_card_final{
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        width: 90%;
-        align-self: center;
-        box-shadow: none;
+@keyframes ping {
+    75%,
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
     }
-}
-
-.maisSobre{
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-md);
-    border-bottom: 1px solid var(--color-accent);
-}
-
-@media(min-width: 850px){
-    .maisSobre{
-        width: 60%;
-        padding: var(--spacing-sm);
-        border-bottom: none;
-    }
-}
-
-.sobre_container_paragrafo{
-    display: flex;
-    flex-direction: column;
-    gap: var(--size-sm);
-    font-size: var(--size-response);
-    color: var(--color-gray);
-    padding-bottom: var(--size-sm);
-}
-@media(max-width: 400px){
-    .sobre_container_paragrafo{
-        font-size: var(--size-md);
-    }
-}
-
-.sobre_contato{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--spacing-md);
-}
-
-@media (min-width: 850px){
-    .sobre_contato{
-        padding: var(--spacing-sm);
-        width: 28%;
-        border-left: 1px solid var(--color-accent);
-    }
-}
-
-.sobre_contato_icons{
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-md);
-}
-
-@media (min-width: 850px){
-    .sobre_contato_icons{
-        flex-direction: column;
-        align-items: start;
-        width: 70%;
-    }
-}
-
-.sobre_contato_icons_link{
-    display: flex;
-    align-items: center;
-}
-
-@media(min-width: 850px){
-    .sobre_contato_icons_link{
-        justify-content: space-between;
-        width: 50%;
-    }
-}
-
-.sobre_contato_icons_img{
-    width: 30px;
-}
-
-@media(min-width: 850px){
-    .sobre_contato_icons_img{
-        width: 50px;
-    }
-}
-
-.sobre_contato_link{
-    text-decoration: none;
-    color: var(--color-accent);
-    margin-left: 1rem;
-}
-
-@media(min-width: 850px){
-    .sobre_contato_link{
-        font-size: var(--size-response);
-        
-    }
-}
-
-.sobre_contato_link:hover{
-    color: var(--color-white);
 }
