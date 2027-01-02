@@ -181,6 +181,42 @@ create policy "Leitura publica dos projetos"
 
 A política acima permite leitura pública dos projetos. Mantenha o Row Level Security (RLS) ativo e não habilite permissões de escrita pública. Depois, adicione os projetos pelo **Table Editor** do Supabase.
 
+### Currículo para download
+
+O botão **Currículo ↓** busca na tabela `Curriculo` a versão marcada como ativa e baixa o PDF guardado no **Supabase Storage**. Enquanto não houver versão ativa, o botão aparece desabilitado com o texto "Currículo em breve".
+
+| Coluna | Uso |
+| --- | --- |
+| `id` | Identificador |
+| `versao` | Nome da versão (ex.: `2027-01`) |
+| `arquivo_url` | URL pública do PDF no Storage |
+| `ativo` | Marca a versão que o botão baixa |
+| `criado_em` | Data de criação (desempata se houver mais de uma ativa) |
+
+```sql
+create table public."Curriculo" (
+  id bigint generated always as identity primary key,
+  versao text not null,
+  arquivo_url text not null,
+  ativo boolean not null default false,
+  criado_em timestamptz not null default now()
+);
+
+alter table public."Curriculo" enable row level security;
+
+create policy "Leitura publica do curriculo ativo"
+  on public."Curriculo"
+  for select
+  to anon
+  using (ativo = true);
+```
+
+Para publicar ou atualizar o currículo:
+
+1. No Supabase, abra **Storage**, crie um bucket **público** chamado `curriculo` e envie o PDF.
+2. Copie a URL pública do arquivo (botão **Get URL**).
+3. No **Table Editor**, adicione uma linha em `Curriculo` com a `versao`, a `arquivo_url` copiada e `ativo = true`. Ao publicar uma versão nova, marque a anterior como `ativo = false`.
+
 ## Scripts disponíveis
 
 Execute estes comandos dentro da pasta `meu-portfolio/`:

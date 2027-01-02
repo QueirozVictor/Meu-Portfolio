@@ -1,12 +1,35 @@
+import { useEffect, useRef } from 'react';
 import style from './CardProjeto.module.css';
 
-// Cada card "gruda" no topo ao rolar e o próximo desliza por cima (efeito de pilha).
+// Cada card "gruda" na tela ao rolar e o próximo desliza por cima (efeito de pilha).
+// Se o card for mais alto que a tela (comum no mobile), ele só gruda depois que a parte
+// de baixo (com os botões) já apareceu — assim nada fica escondido antes da hora.
 export default function CardProjeto({ id, index = 0, imagem, nome, tecnologias, descricao, link, git }) {
+    const ref = useRef(null);
+
+    useEffect(() => {
+        const card = ref.current;
+        if (!card) return;
+
+        function calcularTopo() {
+            const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64;
+            const topoPadrao = header + 24 + index * 16;
+            const espacoLivre = window.innerHeight - card.offsetHeight - 16;
+            card.style.setProperty('--stick-top', `${Math.min(topoPadrao, espacoLivre)}px`);
+        }
+
+        calcularTopo();
+        const observer = new ResizeObserver(calcularTopo);
+        observer.observe(card);
+        window.addEventListener('resize', calcularTopo);
+        return () => {
+            observer.disconnect();
+            window.removeEventListener('resize', calcularTopo);
+        };
+    }, [index]);
+
     return (
-        <article
-            className={style.card}
-            style={{ '--i': index }}
-        >
+        <article ref={ref} className={style.card}>
             <div className={style.card_media}>
                 <img
                     className={style.card_imagem}
