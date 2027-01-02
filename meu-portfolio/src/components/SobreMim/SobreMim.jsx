@@ -1,7 +1,22 @@
+import { useEffect, useState } from 'react';
 import style from './SobreMim.module.css';
 import Perfil from '../../assets/imagens/perfil.webp';
+import { buscarCurriculo } from '../../service/curriculo';
 
 export default function SobreMim() {
+    // undefined = carregando · null = sem currículo publicado · objeto = pronto para baixar
+    const [curriculo, setCurriculo] = useState(undefined);
+
+    useEffect(() => {
+        let ativo = true;
+        buscarCurriculo()
+            .then((dados) => ativo && setCurriculo(dados))
+            .catch(() => ativo && setCurriculo(null));
+        return () => {
+            ativo = false;
+        };
+    }, []);
+
     return (
         <section id="topo" className={`container ${style.hero}`}>
             <div className={style.hero_text}>
@@ -22,7 +37,19 @@ export default function SobreMim() {
 
                 <div className={`${style.hero_actions} ${style.fade} ${style.d3}`}>
                     <a href="#projetos" className="btn btn-primary">Conheça meus projetos →</a>
-                    <a href="/curriculo.pdf" className="btn btn-ghost" download>Currículo ↓</a>
+                    {curriculo ? (
+                        <a
+                            href={curriculo.url}
+                            className="btn btn-ghost"
+                            title={`Baixar currículo (versão ${curriculo.versao})`}
+                        >
+                            Currículo ↓
+                        </a>
+                    ) : (
+                        <span className="btn btn-ghost" aria-disabled="true" style={{ opacity: 0.5, cursor: 'default' }}>
+                            {curriculo === undefined ? 'Carregando…' : 'Currículo em breve'}
+                        </span>
+                    )}
                 </div>
             </div>
 
